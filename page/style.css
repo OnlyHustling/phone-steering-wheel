@@ -1,0 +1,117 @@
+/* Phone Steering Wheel · Carbon theme (v3.3) */
+:root {
+  --fond: #0A0C0F; --surface: #13171C; --trait: #262C35;
+  --texte: #ECEFF3; --doux: #7E8896;
+  --accent: #FF6B1A; --ok: #34D399; --frein: #FF4D4F; --gaz: #FF6B1A; --attente: #F5B544;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; color: var(--texte);
+  background: radial-gradient(120% 100% at 50% 30%, #12161b 0%, var(--fond) 70%) var(--fond);
+  font: 600 15px -apple-system, "SF Pro Text", system-ui, sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  touch-action: none; overscroll-behavior: none;
+}
+#app {
+  position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0;
+  display: grid; grid-template-columns: 17% 8% minmax(0, 1fr) 8% 17%; grid-template-rows: minmax(0, 1fr);
+  gap: 10px; padding: 12px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+}
+.carbone {
+  background-color: #101317; background-image:
+    linear-gradient(180deg, #ffffff08, transparent 40%),
+    repeating-linear-gradient(45deg, #ffffff07 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, #00000055 0 2px, transparent 2px 4px);
+}
+
+/* Pedals: recessed carbon panel, sharp fill with a light line at the current level. */
+.pedale {
+  position: relative; border-radius: 20px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px #ffffff0d, inset 0 10px 24px #00000080;
+}
+.pedale .rempli { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; }
+#frein .rempli { background: linear-gradient(to top, var(--frein), #8c2a2b); box-shadow: inset 0 2px 0 #ffb0b1; }
+#gaz .rempli { background: linear-gradient(to top, var(--gaz), #8c3b0f); box-shadow: inset 0 2px 0 #ffc49e; }
+.pedale span { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-size: 11px; letter-spacing: .2em; color: var(--doux); }
+
+/* Buttons: slight relief, pressed look on touch. */
+.touche {
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px;
+  border: 0; padding: 0; margin: 0; color: var(--texte); font: inherit; border-radius: 14px; min-width: 0;
+  background: linear-gradient(180deg, #21272f, #181c22);
+  box-shadow: inset 0 1px 0 #ffffff14, 0 2px 0 #06080a, 0 0 0 1px #00000060;
+  transition: transform .06s, background .1s, color .1s;
+}
+.touche.appui {
+  transform: translateY(2px); color: var(--accent);
+  background: linear-gradient(180deg, #2a3039, #1d2229);
+  box-shadow: inset 0 1px 0 #ffffff10, 0 0 0 1px #00000060;
+}
+.touche small { font-size: 10px; font-weight: 600; color: var(--doux); letter-spacing: .04em; text-align: center; }
+.ico { display: block; pointer-events: none; }
+.colonne { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.colonne .touche { flex: 1; }
+.colonne .ico { width: 32px; height: 32px; }
+#colGauche .ico { width: 38px; height: 38px; color: var(--frein); }
+#colGauche .touche.appui { background: linear-gradient(180deg, #3a1517, #2a1012); color: var(--frein); }
+
+/* Center: wheel, status at the top, console at the bottom. */
+#centre { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; min-width: 0; min-height: 0; }
+#barre {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+  display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--doux); pointer-events: auto;
+}
+#point { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+#point.hors { background: var(--frein); }
+#point.attente { background: var(--attente); }
+#latence, #nomProfil { display: none; }   /* shown on the wheel screen instead */
+#version { margin-left: auto; font-size: 10px; opacity: .6; }
+#btnReglages {
+  width: 34px; height: 34px; border-radius: 50%; border: 0; padding: 0; color: var(--doux);
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #21272f, #181c22); box-shadow: inset 0 1px 0 #ffffff14, 0 2px 0 #06080a;
+}
+#btnReglages .ico { width: 18px; height: 18px; }
+
+#zoneVolant { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; }
+#roue { height: 100%; max-width: 100%; overflow: visible; will-change: transform; }
+#jauge { display: none; }
+#aide { position: absolute; bottom: 0; font-size: 10px; color: var(--doux); opacity: .45; }
+#avertissement { position: absolute; top: 40px; left: 0; right: 0; z-index: 2; text-align: center; color: var(--attente); font-size: 12px; text-shadow: 0 1px 4px #000; }
+
+/* Bottom console: one recessed block, dividers between button groups. */
+#boutons {
+  display: flex; align-items: center; justify-content: center; gap: 4px; padding: 5px; min-width: 0;
+  border-radius: 16px; background: #0c0f12; box-shadow: inset 0 2px 6px #000000a0, 0 0 0 1px #ffffff0a;
+}
+#boutons .touche { flex: 1 1 0; max-width: 48px; height: 44px; border-radius: 11px; }
+#boutons .ico { width: 21px; height: 21px; }
+#boutons .cloison { flex: none; width: 1px; height: 24px; background: #ffffff12; margin: 0 3px; }
+
+/* Settings and start screen, same colors. */
+#reglages { position: fixed; inset: 0; z-index: 5; background: rgba(5, 6, 8, .85); display: flex; align-items: center; justify-content: center; }
+.cache { display: none !important; }
+.panneau {
+  background: var(--surface); border: 1px solid var(--trait); border-radius: 16px; padding: 12px 16px;
+  width: 86%; max-height: 96%; overflow-y: auto; touch-action: pan-y; box-shadow: 0 20px 50px #000a;
+}
+.panneau h3 { margin: 0 0 8px; }
+.panneau h3 small { color: var(--doux); font-weight: 600; }
+.panneau label { display: block; margin: 8px 0; font-size: 13px; color: #c9d0d8; }
+.panneau label b { color: var(--accent); }
+.panneau label.ligne { display: flex; align-items: center; gap: 8px; }
+.panneau input[type=range] { width: 100%; accent-color: var(--accent); }
+.panneau input[type=checkbox] { accent-color: var(--accent); }
+.panneau select { width: 100%; font-size: 15px; margin-top: 4px; background: #1B2027; color: var(--texte); border: 1px solid var(--trait); border-radius: 8px; padding: 6px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.actions button, #btnDemarrer {
+  background: linear-gradient(180deg, #21272f, #181c22); color: var(--texte); border: 0; border-radius: 10px;
+  padding: 10px 14px; font: inherit; font-size: 14px; box-shadow: inset 0 1px 0 #ffffff14, 0 2px 0 #06080a;
+}
+.actions button.principal, #btnDemarrer { background: linear-gradient(180deg, #ff7d33, #e85a0c); color: #fff; }
+.info { color: var(--doux); font-size: 12px; }
+
+#demarrage { position: fixed; inset: 0; z-index: 6; background: var(--fond); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+#demarrage h2 { margin: 0 0 8px; letter-spacing: .04em; }
+#demarrage p { color: #c9d0d8; }
+#btnDemarrer { font-size: 20px; padding: 16px 40px; margin-top: 10px; }

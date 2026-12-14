@@ -1,0 +1,6 @@
+# Créés sur ton PC, jamais à publier
+certs/
+journal/
+.venv/
+__pycache__/
+*.pyc

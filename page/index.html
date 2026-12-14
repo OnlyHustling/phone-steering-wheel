@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Phone Steering Wheel">
+<meta name="theme-color" content="#0A0C0F">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icone.png">
+<link rel="stylesheet" href="/style.css?v=33">
+<title>Phone Steering Wheel</title>
+</head>
+<body>
+<div id="app">
+  <div class="pedale carbone" id="frein" data-zone="frein"><div class="rempli"></div><span data-i18n="brake">BRAKE</span></div>
+
+  <div class="colonne" id="colGauche"></div>
+
+  <div id="centre">
+    <div id="barre">
+      <span id="point" class="hors"></span>
+      <span id="lien" data-i18n="disconnected">Disconnected</span>
+      <span id="latence">– ms</span>
+      <span id="nomProfil"></span>
+      <span id="version" class="info"></span>
+      <button id="btnReglages" data-zone="reglages" data-i18n-aria="settings" aria-label="Settings"></button>
+    </div>
+    <div id="zoneVolant" data-zone="volant">
+      <div id="avertissement"></div>
+      <svg id="roue" viewBox="-172 -112 344 224" aria-hidden="true">
+        <defs>
+          <pattern id="carb" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="5" height="5" fill="#14171b"/><rect width="2.5" height="5" fill="#1c2026"/>
+          </pattern>
+          <linearGradient id="reflet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+          </linearGradient>
+          <linearGradient id="alc" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#202328"/><stop offset=".55" stop-color="#17191d"/><stop offset="1" stop-color="#0f1113"/>
+          </linearGradient>
+          <filter id="grain" x="0" y="0" width="1" height="1">
+            <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3" result="b"/>
+            <feColorMatrix in="b" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0" result="g"/>
+            <feComposite in="g" in2="SourceGraphic" operator="in" result="gg"/>
+            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge>
+          </filter>
+          <filter id="ombre" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".7"/></filter>
+          <filter id="lueur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.6" result="f"/><feMerge><feMergeNode in="f"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <radialGradient id="bouton" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a515b"/><stop offset="1" stop-color="#1b1f24"/></linearGradient>
+          <path id="poignee" d="M-104,-84 C-146,-86 -168,-58 -168,-4 C-168,54 -148,88 -108,90 L-90,90 C-104,62 -108,30 -108,-2 C-108,-36 -102,-62 -88,-84 Z"/>
+        </defs>
+
+        <g filter="url(#ombre)">
+          <!-- paddles behind the wheel -->
+          <path d="M-96,-70 L-150,-96 Q-160,-100 -158,-88 L-118,-52 Z" fill="#0d0f12" stroke="#2a2f36"/>
+          <path d="M96,-70 L150,-96 Q160,-100 158,-88 L118,-52 Z" fill="#0d0f12" stroke="#2a2f36"/>
+          <!-- carbon body -->
+          <path id="corps" d="M-100,-84 H100 Q124,-84 124,-62 V48 Q124,72 100,80 L52,96 H-52 L-100,80 Q-124,72 -124,48 V-62 Q-124,-84 -100,-84 Z" fill="url(#carb)"/>
+          <use href="#corps" fill="url(#reflet)"/>
+          <use href="#corps" fill="none" stroke="#ffffff1c" stroke-width="1"/>
+          <!-- alcantara grips -->
+          <g>
+            <use href="#poignee" fill="url(#alc)"/>
+            <use href="#poignee" fill="url(#alc)" transform="scale(-1,1)"/>
+          </g>
+          <use href="#poignee" fill="url(#reflet)"/><use href="#poignee" fill="url(#reflet)" transform="scale(-1,1)"/>
+          <g stroke="#00000070" stroke-width="1.4" fill="none" stroke-linecap="round">
+            <path d="M-160,-18 q8,4 18,2 M-162,0 q9,4 19,2 M-160,18 q8,4 18,2"/>
+            <path d="M160,-18 q-8,4 -18,2 M162,0 q-9,4 -19,2 M160,18 q-8,4 -18,2"/>
+          </g>
+          <!-- 12 o'clock mark -->
+          <rect x="-5" y="-90" width="10" height="12" rx="2.5" fill="#FF6B1A"/>
+          <!-- LED strip -->
+          <rect x="-82" y="-75" width="164" height="15" rx="7.5" fill="#06080a" stroke="#ffffff10"/>
+          <g id="leds" filter="url(#lueur)"></g>
+          <!-- screen -->
+          <rect x="-48" y="-52" width="96" height="58" rx="6" fill="#030507" stroke="#2c323a" stroke-width="1.2"/>
+          <rect x="-46" y="-50" width="92" height="20" rx="4" fill="#ffffff05"/>
+          <text id="ecranJeu" x="-40" y="-38" font-size="8.5" fill="#7E8896" font-weight="600"></text>
+          <circle id="ecranPoint" cx="11" cy="-41" r="2.4" fill="#FF4D4F"/>
+          <text id="ecranLat" x="40" y="-38" font-size="8.5" fill="#ECEFF3" text-anchor="end" font-weight="600">– ms</text>
+          <text id="ecranDir" x="0" y="-5" font-size="25" fill="#ECEFF3" text-anchor="middle" font-weight="700" style="font-variant-numeric:tabular-nums">0°</text>
+          <!-- wheel buttons -->
+          <g>
+            <circle cx="-76" cy="-30" r="10" fill="#FF6B1A"/><circle cx="-76" cy="-30" r="10" fill="url(#bouton)"/>
+            <circle cx="-76" cy="-3" r="10" fill="#2a3038" stroke="#ECEFF3" stroke-width="1.4"/><circle cx="-76" cy="-3" r="10" fill="url(#bouton)"/>
+            <circle cx="76" cy="-30" r="10" fill="#ECEFF3"/><circle cx="76" cy="-30" r="10" fill="url(#bouton)"/>
+            <circle cx="76" cy="-3" r="10" fill="#FF4D4F"/><circle cx="76" cy="-3" r="10" fill="url(#bouton)"/>
+            <text x="-76" y="-27" font-size="8" text-anchor="middle" fill="#111" font-weight="800">N</text>
+            <text x="76" y="-27" font-size="7" text-anchor="middle" fill="#111" font-weight="800">PIT</text>
+          </g>
+          <!-- rotary knobs -->
+          <g id="molettes">
+            <g transform="translate(-38,38)"><circle r="15" fill="none" stroke="#3a4048" stroke-width="4" stroke-dasharray="1.6 1.6"/><circle r="11" fill="url(#metal)"/><path d="M0,-10 V-4" stroke="#FF6B1A" stroke-width="2.2" stroke-linecap="round"/></g>
+            <g transform="translate(38,38) rotate(60)"><circle r="15" fill="none" stroke="#3a4048" stroke-width="4" stroke-dasharray="1.6 1.6"/><circle r="11" fill="url(#metal)"/><path d="M0,-10 V-4" stroke="#ECEFF3" stroke-width="2.2" stroke-linecap="round"/></g>
+            <g transform="translate(0,48)"><rect x="-9" y="-7" width="18" height="14" rx="3" fill="#2a3038" stroke="#ffffff20"/><rect x="-6" y="-4" width="12" height="4" rx="1.5" fill="#FF6B1A"/></g>
+          </g>
+          <!-- screws -->
+          <g fill="#5a616b"><circle cx="-108" cy="-70" r="2.4"/><circle cx="108" cy="-70" r="2.4"/><circle cx="-100" cy="66" r="2.4"/><circle cx="100" cy="66" r="2.4"/></g>
+        </g>
+      </svg>
+      <div id="jauge"><div id="aiguille"></div></div>
+      <div id="aide" data-i18n="recenter_hint">2 fingers here = recenter</div>
+    </div>
+    <div id="boutons"></div>
+  </div>
+
+  <div class="colonne" id="colDroite"></div>
+
+  <div class="pedale carbone" id="gaz" data-zone="gaz"><div class="rempli"></div><span data-i18n="throttle">THROTTLE</span></div>
+
+  <div id="reglages" class="cache">
+    <div class="panneau">
+      <h3><span data-i18n="settings">Settings</span> <small id="pourProfil"></small></h3>
+      <label><span data-i18n="game">Game</span>
+        <select id="choixProfil"></select></label>
+      <label><span data-i18n="angle">Steering angle for full lock:</span> <b id="vAngle"></b>°
+        <input type="range" id="angleMax" min="15" max="120" step="1"></label>
+      <label><span data-i18n="deadzone">Center deadzone:</span> <b id="vZone"></b> %
+        <input type="range" id="zoneMorte" min="0" max="0.15" step="0.005"></label>
+      <label><span data-i18n="curve">Curve (1 = linear, higher = softer in the center):</span> <b id="vCourbe"></b>
+        <input type="range" id="courbe" min="0.5" max="2.5" step="0.05"></label>
+      <label><span data-i18n="smoothing">Smoothing:</span> <b id="vLissage"></b>
+        <input type="range" id="lissage" min="0" max="0.8" step="0.05"></label>
+      <label class="ligne"><input type="checkbox" id="inverser"> <span data-i18n="invert">Invert steering</span></label>
+      <div class="actions">
+        <button id="btnRecentrer" data-i18n="recenter">Recenter</button>
+        <button id="btnRetourner" data-i18n="flip">Flip screen</button>
+        <button id="btnDefaut" data-i18n="defaults">Game defaults</button>
+        <button id="btnFermer" class="principal" data-i18n="close">Close</button>
+      </div>
+      <p class="info" id="infoCapteurs"></p>
+    </div>
+  </div>
+</div>
+
+<div id="demarrage">
+  <div>
+    <h2 data-i18n="app_name">Phone Steering Wheel</h2>
+    <p><span data-i18n="start_1">Hold the iPhone in landscape, like a steering wheel.</span><br><span data-i18n="start_2">iPhone rotation lock: on.</span></p>
+    <button id="btnDemarrer" data-i18n="start">Start</button>
+    <p class="info" id="infoDemarrage"></p>
+  </div>
+</div>
+
+<script src="/icones.js?v=33"></script>
+<script src="/volant.js?v=33"></script>
+</body>
+</html>
